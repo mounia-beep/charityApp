@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<!-- FRAGMENT: NAVBAR -->
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+
+        <!-- Logo / Brand -->
+        <a class="navbar-brand" th:href="@{/}">
+            🎁 CharityApp
+        </a>
+
+        <!-- Bouton menu mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu principal -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+
+                <!-- Accueil -->
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">🏠 Accueil</a>
+                </li>
+
+                <!-- Actions (visible pour tous) -->
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/actions}">📢 Actions</a>
+                </li>
+
+                <!-- MENU CONNECTÉ (utilisateur) -->
+                <li th:if="${session.user != null}" class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        👤 Mon compte
+                    </a>
+                    <ul class="dropdown-menu">
+                        <!-- Donateur -->
+                        <li th:if="${session.user.userType == 'USER'}">
+                            <a class="dropdown-item" th:href="@{/user/dashboard}">📊 Mon tableau de bord</a>
+                            <a class="dropdown-item" th:href="@{/user/donations}">💰 Mes dons</a>
+                            <a class="dropdown-item" th:href="@{/user/participations}">📝 Mes participations</a>
+                            <a class="dropdown-item" th:href="@{/user/profile}">⚙️ Mon profil</a>
+                        </li>
+                        <!-- Organisation -->
+                        <li th:if="${session.user.userType == 'ORGANIZATION'}">
+                            <a class="dropdown-item" th:href="@{/organization/dashboard}">📊 Mon tableau de bord</a>
+                            <a class="dropdown-item" th:href="@{/organization/actions/create}">✨ Créer une action</a>
+                            <a class="dropdown-item" th:href="@{/organization/profile}">⚙️ Mon profil</a>
+                        </li>
+                        <!-- Super Admin -->
+                        <li th:if="${session.user.userType == 'SUPER_ADMIN'}">
+                            <a class="dropdown-item" th:href="@{/admin/dashboard}">👑 Administration</a>
+                            <a class="dropdown-item" th:href="@{/admin/categories}">📂 Gérer catégories</a>
+                            <a class="dropdown-item" th:href="@{/admin/statistics}">📊 Statistiques</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" th:href="@{/logout}">🚪 Déconnexion</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Menu DROIT -->
+            <ul class="navbar-nav">
+
+                <!-- NON CONNECTÉ -->
+                <li th:if="${session.user == null}">
+                    <a class="btn btn-outline-light me-2" th:href="@{/login}">🔑 Connexion</a>
+                    <a class="btn btn-light" th:href="@{/register}">📝 Inscription</a>
+                </li>
+
+                <!-- CONNECTÉ : Afficher le nom -->
+                <li th:if="${session.user != null}" class="nav-item">
+                    <span class="navbar-text text-white">
+                        Bienvenue,
+                        <span th:if="${session.user.userType == 'USER'}"
+                              th:text="${session.user.firstName + ' ' + session.user.lastName}"></span>
+                        <span th:if="${session.user.userType == 'ORGANIZATION'}"
+                              th:text="${session.user.organizationName}"></span>
+                        <span th:if="${session.user.userType == 'SUPER_ADMIN'}"
+                              th:text="'Admin - ' + ${session.user.firstName}"></span>
+                    </span>
+                </li>
+
+                <!-- Sélecteur de langue -->
+                <li class="nav-item dropdown ms-3">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        🌐 Langue
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" th:href="@{''(lang='fr')}">🇫🇷 Français</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='ar')}">🇸🇦 العربية</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- CSS pour la navbar (optionnel) -->
+<style>
+    .navbar-brand {
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+    .navbar-text {
+        margin-right: 15px;
+    }
+    .dropdown-menu {
+        min-width: 200px;
+    }
+</style>
+
+</body>
+</html>
